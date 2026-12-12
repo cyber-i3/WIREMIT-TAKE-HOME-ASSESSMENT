@@ -1,6 +1,4 @@
-// Wiremit design tokens. This file is the single source of truth: every
-// component and screen reads from here, so changing a value here changes the
-// whole app.
+// All design tokens live here.
 import 'package:flutter/material.dart';
 
 /// 4 pt spacing grid.
@@ -12,7 +10,6 @@ abstract final class WmSpacing {
   static const double xl = 24;
   static const double xxl = 32;
 
-  /// Horizontal padding for every screen.
   static const double screen = 20;
 }
 
@@ -20,7 +17,6 @@ abstract final class WmRadius {
   static const double input = 8;
   static const double card = 12;
 
-  /// Buttons and chips.
   static const double pill = 999;
 }
 
@@ -35,16 +31,13 @@ abstract final class WmMotion {
   static const Duration duration = Duration(milliseconds: 200);
   static const Curve curve = Curves.easeOut;
 
-  /// [duration], or zero when the system "reduce motion" setting is on.
+  /// Zero when reduce motion is on.
   static Duration of(BuildContext context) =>
       MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
 }
 
-/// Type scale. Line heights are expressed as `height = lineHeight / size`.
-///
-/// Poppins has no `tnum` OpenType feature (its digits are proportional), so
-/// tabular figures for amounts are produced by the AmountDisplay component,
-/// which lays each digit out in a fixed-width cell.
+/// Type scale. height = line height / font size.
+/// Tabular figures: see WmAmountDisplay (Poppins has no tnum).
 abstract final class WmTypography {
   static const String fontFamily = 'Poppins';
   static const String package = 'wm_ui';
@@ -104,13 +97,8 @@ abstract final class WmTypography {
   );
 }
 
-/// Semantic colour tokens, provided to the widget tree as a
-/// [ThemeExtension] so light and dark switch together.
-///
-/// The palette is taken from Wiremit's current app: brand green #2AC82B,
-/// slate #2B4951 (rate card), deep navy #052530 (send button) and panel
-/// grey #E8EBF0. Every text/background pair meets WCAG AA (4.5:1);
-/// `borderStrong` meets the 3:1 non-text rule for input outlines.
+/// Colours, based on the current Wiremit app: green #2AC82B, slate
+/// #2B4951, navy #052530, grey #E8EBF0. Text pairs are all 4.5:1 or more.
 @immutable
 class WmColors extends ThemeExtension<WmColors> {
   const WmColors({
@@ -135,8 +123,7 @@ class WmColors extends ThemeExtension<WmColors> {
     required this.onCardFace,
   });
 
-  /// White on the brand green is only 2.2:1, so primary buttons keep the
-  /// exact brand green and use navy text instead (7.2:1).
+  /// White on the green is only 2.2:1, navy on it is 7.2:1.
   static const light = WmColors(
     primary: Color(0xFF2AC82B),
     primaryPressed: Color(0xFF22A923),
@@ -159,9 +146,7 @@ class WmColors extends ThemeExtension<WmColors> {
     onCardFace: Color(0xFFFFFFFF),
   );
 
-  /// Surfaces are built from the brand navy rather than neutral black, so
-  /// dark mode still feels like Wiremit. The brand green is bright enough
-  /// to use as text here too.
+  /// Dark surfaces are based on the navy instead of plain black.
   static const dark = WmColors(
     primary: Color(0xFF2AC82B),
     primaryPressed: Color(0xFF4BD64C),
@@ -184,28 +169,24 @@ class WmColors extends ThemeExtension<WmColors> {
     onCardFace: Color(0xFFFFFFFF),
   );
 
-  /// Fill of the primary button.
   final Color primary;
   final Color primaryPressed;
 
-  /// Text and icons on [primary].
   final Color onPrimary;
 
-  /// The primary colour when used as text, outline or focus ring on a
-  /// surface (secondary and text buttons, links, focused inputs).
+  /// Green for text/outlines on a surface (the bright one fails there).
   final Color primaryText;
   final Color background;
   final Color surface;
 
-  /// Skeletons, segmented control track, cancelled chip.
   final Color surfaceMuted;
   final Color textPrimary;
   final Color textSecondary;
 
-  /// Decorative dividers and card outlines.
+  /// Dividers.
   final Color border;
 
-  /// Input outlines and other borders that must be seen.
+  /// Input outlines (3:1).
   final Color borderStrong;
   final Color success;
   final Color successSurface;
@@ -214,8 +195,7 @@ class WmColors extends ThemeExtension<WmColors> {
   final Color error;
   final Color errorSurface;
 
-  /// The payment card's face (the slate of Wiremit's rate card) and the
-  /// text on it.
+  /// Payment card background.
   final Color cardFace;
   final Color onCardFace;
 

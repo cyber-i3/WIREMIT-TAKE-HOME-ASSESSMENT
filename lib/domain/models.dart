@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Money is stored in minor units (cents) so amounts never suffer from
-/// floating-point rounding.
+/// Amount in cents, to avoid floating point rounding.
 @immutable
 class Money {
   const Money(this.minorUnits, this.currency);
@@ -41,7 +40,6 @@ class Customer {
 
 enum CardStatus { active, frozen }
 
-/// Which wallet, if any, the card has been provisioned to.
 enum WalletStatus { notAdded, appleWallet, googleWallet }
 
 enum IdentityStatus { notStarted, inReview, verified }
@@ -86,13 +84,12 @@ class Activity {
   final String title;
   final ActivityKind kind;
 
-  /// Negative for money leaving the account, positive for money arriving.
+  /// Negative = money out.
   final Money amount;
   final ActivityStatus status;
   final DateTime occurredAt;
 }
 
-/// Everything the dashboard needs, loaded in one call.
 @immutable
 class DashboardData {
   const DashboardData({

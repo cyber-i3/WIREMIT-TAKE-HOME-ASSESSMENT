@@ -17,8 +17,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
-  # Poppins is bundled (SIL Open Font License, see assets/fonts/OFL.txt).
-  # It is never fetched at runtime.
+  # Poppins (OFL licence in assets/fonts), bundled - not fetched at runtime.
   fonts:
     - family: Poppins
       fonts:

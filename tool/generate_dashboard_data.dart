@@ -1,11 +1,7 @@
-// Generates assets/data/dashboard.json: the sample customer, balance and card
-// from the brief plus 1,000 seeded activity items.
+// Writes assets/data/dashboard.json (sample data + 1,000 activity items).
+// Seeded, so it gives the same output every time.
 //
-// Run from the project root:
 //   dart run tool/generate_dashboard_data.dart
-//
-// The random generator is seeded and "now" is fixed, so the output is the
-// same on every run and the file can be committed and reviewed.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -48,7 +44,7 @@ void main() {
       'bill' => (_any(random, _bills), -_cents(random, 10, 150)),
       _ => (_any(random, _merchants), -_cents(random, 3, 120)),
     };
-    // Only the most recent items can still be pending.
+    // only recent items can be pending
     final status = i < 6
         ? _pick(random, {'pending': 50, 'paid': 50})
         : _pick(random, {'paid': 86, 'failed': 8, 'cancelled': 6});
@@ -86,8 +82,7 @@ void main() {
 String _any(Random random, List<String> values) =>
     values[random.nextInt(values.length)];
 
-/// A whole-dollar-and-cents amount between [min] and [max] dollars,
-/// rounded to 50 cents, in minor units.
+// random amount in cents, rounded to 50c
 int _cents(Random random, int min, int max) =>
     (min * 2 + random.nextInt((max - min) * 2 + 1)) * 50;
 

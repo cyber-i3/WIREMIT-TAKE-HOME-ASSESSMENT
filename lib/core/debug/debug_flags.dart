@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Switches that make the mocks fail, so error states can be demonstrated.
-/// They live in memory only and reset on every launch.
+/// Debug switches to make the mocks fail. Not persisted.
 class DebugFlags extends ChangeNotifier {
   bool _failDashboard = false;
   bool _failLiveness = false;

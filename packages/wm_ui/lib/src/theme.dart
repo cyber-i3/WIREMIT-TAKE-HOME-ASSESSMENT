@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 
-/// Builds the app theme from the tokens. Material widgets we still use
-/// (app bar, dialogs, switches, snack bars) pick up the same colours and
-/// type, so nothing falls back to Material defaults.
+/// ThemeData from the tokens, so Material widgets match too.
 abstract final class WmTheme {
   static ThemeData light() => _build(Brightness.light, WmColors.light);
 
@@ -13,8 +11,7 @@ abstract final class WmTheme {
   static ThemeData _build(Brightness brightness, WmColors c) {
     final scheme = ColorScheme(
       brightness: brightness,
-      // Material widgets we use (radio, switch, progress) draw "primary" as
-      // a small mark on a surface, so they get the text-safe green.
+      // Radios/switches draw primary on white, so use the darker green.
       primary: c.primaryText,
       onPrimary: c.background,
       secondary: c.primaryText,
@@ -29,7 +26,8 @@ abstract final class WmTheme {
       outlineVariant: c.border,
     );
 
-    TextStyle colored(TextStyle style, Color color) => style.copyWith(color: color);
+    TextStyle colored(TextStyle style, Color color) =>
+        style.copyWith(color: color);
 
     final textTheme = TextTheme(
       displaySmall: colored(WmTypography.display, c.textPrimary),
@@ -82,7 +80,6 @@ abstract final class WmTheme {
   }
 }
 
-/// Short access to the colour tokens: `context.wmColors.primary`.
 extension WmThemeContext on BuildContext {
   WmColors get wmColors => Theme.of(this).extension<WmColors>()!;
 }

@@ -1,20 +1,14 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-/// Small key-value store for user preferences (theme, hidden balance,
-/// wallet and identity status).
-///
-/// Values are cached in memory after [SecureKeyValueStore.load], so reads are
-/// synchronous and screens never wait on a platform channel to build.
+/// Stores small user preferences (theme, hidden balance, statuses).
 abstract interface class KeyValueStore {
   String? read(String key);
 
   Future<void> write(String key, String? value);
 }
 
-/// Adapter over `flutter_secure_storage` (Keychain on iOS, Keystore-backed
-/// AES-GCM on Android). We already need secure storage for the image
-/// encryption key, so preferences live there too instead of adding
-/// `shared_preferences` as another dependency.
+/// Uses flutter_secure_storage, which we need anyway for the image key,
+/// so there's no need for shared_preferences as well.
 class SecureKeyValueStore implements KeyValueStore {
   SecureKeyValueStore._(this._storage, this._cache);
 
@@ -23,14 +17,13 @@ class SecureKeyValueStore implements KeyValueStore {
   final FlutterSecureStorage _storage;
   final Map<String, String> _cache;
 
-  /// Reads every preference in one platform call at startup.
+  /// Reads everything once at startup so later reads are sync.
   static Future<SecureKeyValueStore> load(FlutterSecureStorage storage) async {
     Map<String, String> all;
     try {
       all = await storage.readAll();
     } on Exception {
-      // A corrupted store must not stop the app from starting; fall back to
-      // defaults and let the next write repair it.
+      // Don't block startup on a broken store, just use defaults.
       all = const {};
     }
     final prefs = <String, String>{
@@ -56,10 +49,10 @@ class SecureKeyValueStore implements KeyValueStore {
   }
 }
 
-/// In-memory store used by tests and as a fallback.
+/// For tests.
 class InMemoryKeyValueStore implements KeyValueStore {
   InMemoryKeyValueStore([Map<String, String>? initial])
-      : _values = {...?initial};
+    : _values = {...?initial};
 
   final Map<String, String> _values;
 

@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../features/gallery/gallery_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'placeholder_screen.dart';
 
-/// Route names for flows A and B. Kept as constants so screens never
-/// hard-code strings.
 abstract final class AppRoutes {
   static const dashboard = '/';
   static const cardDetails = '/card';
@@ -19,11 +18,11 @@ abstract final class AppRoutes {
   static const gallery = '/gallery';
 }
 
-/// Plain Navigator 1.0 routing: the app has two short linear flows, so a
-/// routing package would add a dependency without adding much.
+// Two short linear flows, so plain Navigator routes are enough.
 Route<void> onGenerateRoute(RouteSettings settings) {
   final Widget page = switch (settings.name) {
     AppRoutes.settings => const SettingsScreen(),
+    AppRoutes.gallery => const GalleryScreen(),
     _ => PlaceholderScreen(title: settings.name ?? 'Unknown'),
   };
   return MaterialPageRoute<void>(builder: (_) => page, settings: settings);

@@ -3,8 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/storage/key_value_store.dart';
 
-/// Appearance preference. Follows the system setting until the customer
-/// picks light or dark in the app; the choice is remembered between launches.
+/// Theme mode. Defaults to the system setting, saved when changed.
 class SettingsCubit extends Cubit<ThemeMode> {
   SettingsCubit(this._store) : super(_decode(_store.read(_themeKey)));
 
@@ -18,7 +17,7 @@ class SettingsCubit extends Cubit<ThemeMode> {
   }
 
   static ThemeMode _decode(String? value) => ThemeMode.values.firstWhere(
-        (mode) => mode.name == value,
-        orElse: () => ThemeMode.system,
-      );
+    (mode) => mode.name == value,
+    orElse: () => ThemeMode.system,
+  );
 }

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+import '../../app/routes.dart';
 import 'settings_cubit.dart';
 
-/// Appearance override and, later, the debug switches for the mocks.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -30,15 +30,26 @@ class SettingsScreen extends StatelessWidget {
           RadioGroup<ThemeMode>(
             groupValue: themeMode,
             onChanged: (mode) {
-              if (mode != null) context.read<SettingsCubit>().setThemeMode(mode);
+              if (mode != null) {
+                context.read<SettingsCubit>().setThemeMode(mode);
+              }
             },
             child: const Column(
               children: [
-                RadioListTile(value: ThemeMode.system, title: Text('Use device setting')),
+                RadioListTile(
+                  value: ThemeMode.system,
+                  title: Text('Use device setting'),
+                ),
                 RadioListTile(value: ThemeMode.light, title: Text('Light')),
                 RadioListTile(value: ThemeMode.dark, title: Text('Dark')),
               ],
             ),
+          ),
+          const SizedBox(height: WmSpacing.xl),
+          WmButton(
+            label: 'Component gallery',
+            variant: WmButtonVariant.secondary,
+            onPressed: () => Navigator.of(context).pushNamed(AppRoutes.gallery),
           ),
         ],
       ),

@@ -8,9 +8,7 @@ import '../domain/models.dart';
 import '../domain/repositories.dart';
 import 'dashboard_dto.dart';
 
-/// Loads the dashboard from a JSON file bundled with the app, after a
-/// simulated network delay. The debug flag makes it fail so the error state
-/// can be shown.
+/// Reads the bundled JSON after a fake network delay.
 class MockDashboardRepository implements DashboardRepository {
   MockDashboardRepository({
     required this.bundle,
@@ -32,8 +30,7 @@ class MockDashboardRepository implements DashboardRepository {
     }
     try {
       final raw = await bundle.loadString(assetPath, cache: false);
-      // Decoding and mapping 1,000 items runs on a background isolate so it
-      // cannot drop frames while the skeleton is animating.
+      // Parse off the UI thread (1,000 items).
       return await compute(_parse, raw);
     } on FormatException catch (error) {
       throw DashboardLoadException('Bad dashboard data: ${error.message}');

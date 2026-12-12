@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'routes.dart';
 
-/// Temporary stand-in for screens that are not built yet, so navigation can
-/// be wired end to end from day one.
+/// Temporary screen until the real ones are built.
 class PlaceholderScreen extends StatelessWidget {
   const PlaceholderScreen({super.key, required this.title});
 
@@ -18,7 +17,8 @@ class PlaceholderScreen extends StatelessWidget {
           IconButton(
             tooltip: 'Settings',
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.of(context).pushNamed(AppRoutes.settings),
+            onPressed: () =>
+                Navigator.of(context).pushNamed(AppRoutes.settings),
           ),
         ],
       ),

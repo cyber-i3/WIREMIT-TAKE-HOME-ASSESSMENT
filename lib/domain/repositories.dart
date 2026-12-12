@@ -1,10 +1,7 @@
 import 'models.dart';
 
-/// Screens and cubits depend on these interfaces only. Today the
-/// implementations are mocks; a real API client would replace them without
-/// touching the UI.
 abstract interface class DashboardRepository {
-  /// Throws [DashboardLoadException] when the data cannot be loaded.
+  /// Throws [DashboardLoadException] on failure.
   Future<DashboardData> load();
 }
 

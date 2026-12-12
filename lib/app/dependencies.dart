@@ -6,8 +6,7 @@ import '../core/storage/key_value_store.dart';
 import '../data/mock_dashboard_repository.dart';
 import '../domain/repositories.dart';
 
-/// Composition root: every long-lived service is created here once and
-/// handed down the tree, so tests can swap any of them for a fake.
+/// Creates the app's services once. Tests build their own with fakes.
 class AppDependencies {
   AppDependencies({
     required this.store,

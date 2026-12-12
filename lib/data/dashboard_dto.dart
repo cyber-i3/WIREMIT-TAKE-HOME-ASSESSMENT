@@ -1,7 +1,6 @@
 import '../domain/models.dart';
 
-/// DTOs mirror the JSON exactly. Mapping to domain models happens in one
-/// place ([toDomain]), so a change in the API shape never leaks into the UI.
+/// Matches the JSON. [toDomain] converts to the app's models.
 class DashboardDto {
   const DashboardDto({
     required this.customer,
@@ -11,13 +10,13 @@ class DashboardDto {
   });
 
   factory DashboardDto.fromJson(Map<String, Object?> json) => DashboardDto(
-        customer: CustomerDto.fromJson(_map(json, 'customer')),
-        balance: MoneyDto.fromJson(_map(json, 'balance')),
-        card: CardDto.fromJson(_map(json, 'card')),
-        activity: _list(json, 'activity')
-            .map((item) => ActivityDto.fromJson(_asMap(item, 'activity[]')))
-            .toList(growable: false),
-      );
+    customer: CustomerDto.fromJson(_map(json, 'customer')),
+    balance: MoneyDto.fromJson(_map(json, 'balance')),
+    card: CardDto.fromJson(_map(json, 'card')),
+    activity: _list(json, 'activity')
+        .map((item) => ActivityDto.fromJson(_asMap(item, 'activity[]')))
+        .toList(growable: false),
+  );
 
   final CustomerDto customer;
   final MoneyDto balance;
@@ -25,36 +24,41 @@ class DashboardDto {
   final List<ActivityDto> activity;
 
   DashboardData toDomain() => DashboardData(
-        customer: customer.toDomain(),
-        balance: balance.toDomain(),
-        card: card.toDomain(),
-        activity: activity.map((a) => a.toDomain()).toList(growable: false),
-      );
+    customer: customer.toDomain(),
+    balance: balance.toDomain(),
+    card: card.toDomain(),
+    activity: activity.map((a) => a.toDomain()).toList(growable: false),
+  );
 }
 
 class CustomerDto {
-  const CustomerDto({required this.id, required this.firstName, required this.lastName});
+  const CustomerDto({
+    required this.id,
+    required this.firstName,
+    required this.lastName,
+  });
 
   factory CustomerDto.fromJson(Map<String, Object?> json) => CustomerDto(
-        id: _string(json, 'id'),
-        firstName: _string(json, 'firstName'),
-        lastName: _string(json, 'lastName'),
-      );
+    id: _string(json, 'id'),
+    firstName: _string(json, 'firstName'),
+    lastName: _string(json, 'lastName'),
+  );
 
   final String id;
   final String firstName;
   final String lastName;
 
-  Customer toDomain() => Customer(id: id, firstName: firstName, lastName: lastName);
+  Customer toDomain() =>
+      Customer(id: id, firstName: firstName, lastName: lastName);
 }
 
 class MoneyDto {
   const MoneyDto({required this.amountMinor, required this.currency});
 
   factory MoneyDto.fromJson(Map<String, Object?> json) => MoneyDto(
-        amountMinor: _int(json, 'amountMinor'),
-        currency: _string(json, 'currency'),
-      );
+    amountMinor: _int(json, 'amountMinor'),
+    currency: _string(json, 'currency'),
+  );
 
   final int amountMinor;
   final String currency;
@@ -73,19 +77,19 @@ class CardDto {
   });
 
   factory CardDto.fromJson(Map<String, Object?> json) => CardDto(
-        id: _string(json, 'id'),
-        brand: _string(json, 'brand'),
-        last4: _string(json, 'last4'),
-        expiry: _string(json, 'expiry'),
-        holderName: _string(json, 'holderName'),
-        status: _string(json, 'status'),
-      );
+    id: _string(json, 'id'),
+    brand: _string(json, 'brand'),
+    last4: _string(json, 'last4'),
+    expiry: _string(json, 'expiry'),
+    holderName: _string(json, 'holderName'),
+    status: _string(json, 'status'),
+  );
 
   final String id;
   final String brand;
   final String last4;
 
-  /// "MM/YY", as printed on the card.
+  /// MM/YY
   final String expiry;
   final String holderName;
   final String status;
@@ -121,14 +125,14 @@ class ActivityDto {
   });
 
   factory ActivityDto.fromJson(Map<String, Object?> json) => ActivityDto(
-        id: _string(json, 'id'),
-        title: _string(json, 'title'),
-        kind: _string(json, 'kind'),
-        amountMinor: _int(json, 'amountMinor'),
-        currency: _string(json, 'currency'),
-        status: _string(json, 'status'),
-        occurredAt: _string(json, 'occurredAt'),
-      );
+    id: _string(json, 'id'),
+    title: _string(json, 'title'),
+    kind: _string(json, 'kind'),
+    amountMinor: _int(json, 'amountMinor'),
+    currency: _string(json, 'currency'),
+    status: _string(json, 'status'),
+    occurredAt: _string(json, 'occurredAt'),
+  );
 
   final String id;
   final String title;
@@ -137,21 +141,20 @@ class ActivityDto {
   final String currency;
   final String status;
 
-  /// ISO 8601 in UTC.
+  /// ISO 8601, UTC
   final String occurredAt;
 
   Activity toDomain() => Activity(
-        id: id,
-        title: title,
-        kind: _enum(ActivityKind.values, kind, 'activity.kind'),
-        amount: Money(amountMinor, currency),
-        status: _enum(ActivityStatus.values, status, 'activity.status'),
-        occurredAt: DateTime.parse(occurredAt),
-      );
+    id: id,
+    title: title,
+    kind: _enum(ActivityKind.values, kind, 'activity.kind'),
+    amount: Money(amountMinor, currency),
+    status: _enum(ActivityStatus.values, status, 'activity.status'),
+    occurredAt: DateTime.parse(occurredAt),
+  );
 }
 
-// Small typed readers: a missing or wrongly typed field fails loudly with a
-// FormatException instead of a confusing cast error later in the UI.
+// Typed readers so bad JSON throws a clear FormatException.
 
 Map<String, Object?> _map(Map<String, Object?> json, String key) =>
     _asMap(json[key], key);
