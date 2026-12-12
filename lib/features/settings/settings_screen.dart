@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wm_ui/wm_ui.dart';
 
 import 'settings_cubit.dart';
 
@@ -13,10 +14,19 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(
+          horizontal: WmSpacing.screen,
+          vertical: WmSpacing.lg,
+        ),
         children: [
-          Text('Appearance', style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
+          Semantics(
+            header: true,
+            child: Text(
+              'Appearance',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          const SizedBox(height: WmSpacing.sm),
           RadioGroup<ThemeMode>(
             groupValue: themeMode,
             onChanged: (mode) {

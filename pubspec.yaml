@@ -16,6 +16,8 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   local_auth: ^3.0.3
   permission_handler: ^13.1.1
+  wm_ui:
+    path: packages/wm_ui
 
 dev_dependencies:
   flutter_test:
