@@ -107,14 +107,17 @@ abstract final class WmTypography {
 /// Semantic colour tokens, provided to the widget tree as a
 /// [ThemeExtension] so light and dark switch together.
 ///
-/// Every text/background pair meets WCAG AA (4.5:1); `borderStrong` meets
-/// the 3:1 non-text contrast rule for input outlines.
+/// The palette is taken from Wiremit's current app: brand green #2AC82B,
+/// slate #2B4951 (rate card), deep navy #052530 (send button) and panel
+/// grey #E8EBF0. Every text/background pair meets WCAG AA (4.5:1);
+/// `borderStrong` meets the 3:1 non-text rule for input outlines.
 @immutable
 class WmColors extends ThemeExtension<WmColors> {
   const WmColors({
     required this.primary,
     required this.primaryPressed,
     required this.onPrimary,
+    required this.primaryText,
     required this.background,
     required this.surface,
     required this.surfaceMuted,
@@ -128,53 +131,69 @@ class WmColors extends ThemeExtension<WmColors> {
     required this.warningSurface,
     required this.error,
     required this.errorSurface,
+    required this.cardFace,
+    required this.onCardFace,
   });
 
-  /// Deep teal: calm and trustworthy for money, distinct from the brighter
-  /// success green used for "Paid".
+  /// White on the brand green is only 2.2:1, so primary buttons keep the
+  /// exact brand green and use navy text instead (7.2:1).
   static const light = WmColors(
-    primary: Color(0xFF0A6B58),
-    primaryPressed: Color(0xFF07503F),
-    onPrimary: Color(0xFFFFFFFF),
-    background: Color(0xFFF5F7F8),
-    surface: Color(0xFFFFFFFF),
-    surfaceMuted: Color(0xFFEBEFF1),
-    textPrimary: Color(0xFF111A21),
-    textSecondary: Color(0xFF4D5B66),
-    border: Color(0xFFDCE2E6),
-    borderStrong: Color(0xFF7C8A94),
+    primary: Color(0xFF2AC82B),
+    primaryPressed: Color(0xFF22A923),
+    onPrimary: Color(0xFF052530),
+    primaryText: Color(0xFF1B6E1C),
+    background: Color(0xFFFFFFFF),
+    surface: Color(0xFFF5F7FA),
+    surfaceMuted: Color(0xFFE8EBF0),
+    textPrimary: Color(0xFF052530),
+    textSecondary: Color(0xFF4A5B64),
+    border: Color(0xFFDCE1E7),
+    borderStrong: Color(0xFF788893),
     success: Color(0xFF1A7340),
-    successSurface: Color(0xFFE3F3E8),
+    successSurface: Color(0xFFE2F5E3),
     warning: Color(0xFF8C5000),
     warningSurface: Color(0xFFFDF0DC),
     error: Color(0xFFB3261E),
     errorSurface: Color(0xFFFBE6E4),
+    cardFace: Color(0xFF2B4951),
+    onCardFace: Color(0xFFFFFFFF),
   );
 
-  /// Blue-black surfaces rather than pure black, with a lighter teal so the
-  /// primary still reads as the same brand colour.
+  /// Surfaces are built from the brand navy rather than neutral black, so
+  /// dark mode still feels like Wiremit. The brand green is bright enough
+  /// to use as text here too.
   static const dark = WmColors(
-    primary: Color(0xFF4CD3B4),
-    primaryPressed: Color(0xFF35B89A),
-    onPrimary: Color(0xFF042119),
-    background: Color(0xFF0D1317),
-    surface: Color(0xFF162026),
-    surfaceMuted: Color(0xFF22303A),
-    textPrimary: Color(0xFFEEF3F5),
-    textSecondary: Color(0xFFA7B4BC),
-    border: Color(0xFF2A3740),
-    borderStrong: Color(0xFF71818C),
-    success: Color(0xFF62D58F),
-    successSurface: Color(0xFF133023),
+    primary: Color(0xFF2AC82B),
+    primaryPressed: Color(0xFF4BD64C),
+    onPrimary: Color(0xFF052530),
+    primaryText: Color(0xFF45D246),
+    background: Color(0xFF03161D),
+    surface: Color(0xFF0A2129),
+    surfaceMuted: Color(0xFF143039),
+    textPrimary: Color(0xFFEEF4F6),
+    textSecondary: Color(0xFFA3B5BC),
+    border: Color(0xFF1D3842),
+    borderStrong: Color(0xFF6A828C),
+    success: Color(0xFF5DD87A),
+    successSurface: Color(0xFF0F3020),
     warning: Color(0xFFF2B755),
     warningSurface: Color(0xFF3A2A0E),
     error: Color(0xFFFF8C82),
     errorSurface: Color(0xFF3D1A17),
+    cardFace: Color(0xFF2B4951),
+    onCardFace: Color(0xFFFFFFFF),
   );
 
+  /// Fill of the primary button.
   final Color primary;
   final Color primaryPressed;
+
+  /// Text and icons on [primary].
   final Color onPrimary;
+
+  /// The primary colour when used as text, outline or focus ring on a
+  /// surface (secondary and text buttons, links, focused inputs).
+  final Color primaryText;
   final Color background;
   final Color surface;
 
@@ -195,11 +214,17 @@ class WmColors extends ThemeExtension<WmColors> {
   final Color error;
   final Color errorSurface;
 
+  /// The payment card's face (the slate of Wiremit's rate card) and the
+  /// text on it.
+  final Color cardFace;
+  final Color onCardFace;
+
   @override
   WmColors copyWith({
     Color? primary,
     Color? primaryPressed,
     Color? onPrimary,
+    Color? primaryText,
     Color? background,
     Color? surface,
     Color? surfaceMuted,
@@ -213,11 +238,14 @@ class WmColors extends ThemeExtension<WmColors> {
     Color? warningSurface,
     Color? error,
     Color? errorSurface,
+    Color? cardFace,
+    Color? onCardFace,
   }) {
     return WmColors(
       primary: primary ?? this.primary,
       primaryPressed: primaryPressed ?? this.primaryPressed,
       onPrimary: onPrimary ?? this.onPrimary,
+      primaryText: primaryText ?? this.primaryText,
       background: background ?? this.background,
       surface: surface ?? this.surface,
       surfaceMuted: surfaceMuted ?? this.surfaceMuted,
@@ -231,6 +259,8 @@ class WmColors extends ThemeExtension<WmColors> {
       warningSurface: warningSurface ?? this.warningSurface,
       error: error ?? this.error,
       errorSurface: errorSurface ?? this.errorSurface,
+      cardFace: cardFace ?? this.cardFace,
+      onCardFace: onCardFace ?? this.onCardFace,
     );
   }
 
@@ -242,6 +272,7 @@ class WmColors extends ThemeExtension<WmColors> {
       primary: mix(primary, other.primary),
       primaryPressed: mix(primaryPressed, other.primaryPressed),
       onPrimary: mix(onPrimary, other.onPrimary),
+      primaryText: mix(primaryText, other.primaryText),
       background: mix(background, other.background),
       surface: mix(surface, other.surface),
       surfaceMuted: mix(surfaceMuted, other.surfaceMuted),
@@ -255,6 +286,8 @@ class WmColors extends ThemeExtension<WmColors> {
       warningSurface: mix(warningSurface, other.warningSurface),
       error: mix(error, other.error),
       errorSurface: mix(errorSurface, other.errorSurface),
+      cardFace: mix(cardFace, other.cardFace),
+      onCardFace: mix(onCardFace, other.onCardFace),
     );
   }
 }

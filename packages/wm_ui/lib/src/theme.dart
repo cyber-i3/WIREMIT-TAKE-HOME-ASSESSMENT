@@ -13,10 +13,12 @@ abstract final class WmTheme {
   static ThemeData _build(Brightness brightness, WmColors c) {
     final scheme = ColorScheme(
       brightness: brightness,
-      primary: c.primary,
-      onPrimary: c.onPrimary,
-      secondary: c.primary,
-      onSecondary: c.onPrimary,
+      // Material widgets we use (radio, switch, progress) draw "primary" as
+      // a small mark on a surface, so they get the text-safe green.
+      primary: c.primaryText,
+      onPrimary: c.background,
+      secondary: c.primaryText,
+      onSecondary: c.background,
       error: c.error,
       onError: c.surface,
       surface: c.surface,
