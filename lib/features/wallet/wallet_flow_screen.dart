@@ -421,8 +421,7 @@ class _AddedBody extends StatelessWidget {
       title: 'Card added to $wallet',
       message:
           'You can now pay with your phone wherever contactless payments '
-          'are accepted. Your card number on the phone is different from '
-          'the one on your card, so your real number is never shared.',
+          'are accepted.',
       extra: WmCardTile(
         number: maskCardNumber(card.last4, full: true),
         expiry: formatExpiry(card),
@@ -450,13 +449,13 @@ class _FailedBody extends StatelessWidget {
     final (title, message) = switch (failure) {
       WalletFailure.notEligible => (
         'This card can’t be added yet',
-        'Your card isn’t eligible for $wallet right now. You can still use '
-            'it for online payments. Contact us if you think this is wrong.',
+        'Your card isn’t eligible for $wallet right now. Contact us if you '
+            'think this is wrong.',
       ),
       WalletFailure.tooManyAttempts => (
         'Too many incorrect codes',
-        'To keep your card safe we’ve stopped adding it for now. Wait 30 '
-            'minutes and try again, or contact us for help.',
+        'To keep your card safe we’ve stopped adding it for now. Try again '
+            'later, or contact us for help.',
       ),
     };
     return _Outcome(

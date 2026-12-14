@@ -279,9 +279,7 @@ class _FailedBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.wmColors;
     final reason = switch (failure) {
-      LivenessFailure.checkFailed =>
-        'We couldn’t see that movement clearly. This happens a lot and is '
-            'easy to fix.',
+      LivenessFailure.checkFailed => 'We couldn’t see that movement clearly.',
       LivenessFailure.timedOut =>
         'That took a little longer than expected. Take your time and follow '
             'each prompt slowly.',

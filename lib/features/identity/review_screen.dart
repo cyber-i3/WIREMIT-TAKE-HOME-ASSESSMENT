@@ -283,9 +283,9 @@ class _SubmittedScreenState extends State<SubmittedScreen> {
                   ),
                   const SizedBox(height: WmSpacing.sm),
                   Text(
-                    'We’re checking them now. This usually takes less than a '
-                    'day and we’ll let you know when your card is unlocked. '
-                    'Your photos have been deleted from this phone.',
+                    'We’re checking them now and will let you know when your '
+                    'card is unlocked. Your photos have been deleted from this '
+                    'phone.',
                     textAlign: TextAlign.center,
                     style: WmTypography.body.copyWith(color: c.textSecondary),
                   ),
