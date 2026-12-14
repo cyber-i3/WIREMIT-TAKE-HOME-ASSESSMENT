@@ -7,6 +7,7 @@ import '../../core/format/formatters.dart';
 import '../../domain/models.dart';
 import '../account/account_status_cubit.dart';
 import '../activity/activity_row.dart';
+import '../identity/identity_flow_cubit.dart';
 import 'dashboard_cubit.dart';
 
 /// Screen 1.
@@ -239,8 +240,10 @@ class _IdentityPrompt extends StatelessWidget {
           label: 'Start',
           variant: WmButtonVariant.text,
           expand: false,
-          onPressed: () =>
-              Navigator.of(context).pushNamed(AppRoutes.identityDocument),
+          onPressed: () {
+            context.read<IdentityFlowCubit>().start();
+            Navigator.of(context).pushNamed(AppRoutes.identityDocument);
+          },
         ),
       ),
       IdentityStatus.inReview => (

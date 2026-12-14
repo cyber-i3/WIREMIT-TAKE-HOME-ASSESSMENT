@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../features/card/card_details_screen.dart';
 import '../features/gallery/gallery_screen.dart';
 import '../features/home/home_shell.dart';
+import '../features/identity/document_screen.dart';
+import '../features/identity/liveness_screen.dart';
+import '../features/identity/review_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/wallet/wallet_flow_screen.dart';
 import 'placeholder_screen.dart';
@@ -25,6 +28,10 @@ Route<void> onGenerateRoute(RouteSettings settings) {
     AppRoutes.dashboard => const HomeShell(),
     AppRoutes.cardDetails => const CardDetailsScreen(),
     AppRoutes.walletConfirm => const WalletFlowScreen(),
+    AppRoutes.identityDocument => const DocumentScreen(),
+    AppRoutes.identityLiveness => const LivenessScreen(),
+    AppRoutes.identityReview => const ReviewScreen(),
+    AppRoutes.identitySubmitted => const SubmittedScreen(),
     AppRoutes.settings => const SettingsScreen(),
     AppRoutes.gallery => const GalleryScreen(),
     _ => PlaceholderScreen(title: settings.name ?? 'Unknown'),
