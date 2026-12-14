@@ -8,28 +8,28 @@ import '../tokens.dart';
 class WmCardTile extends StatelessWidget {
   const WmCardTile({
     super.key,
-    required this.name,
     required this.number,
     required this.expiry,
     required this.holderName,
     required this.semanticLabel,
+    this.network = 'VISA',
+    this.cvv,
     this.badge,
-    this.onTap,
   });
-
-  final String name;
 
   final String number;
 
   /// MM/YY
   final String expiry;
   final String holderName;
-
+  final String network;
   final String semanticLabel;
+
+  /// Only passed while details are revealed.
+  final String? cvv;
 
   /// e.g. "In Google Wallet"
   final String? badge;
-  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -37,53 +37,86 @@ class WmCardTile extends StatelessWidget {
     final onCard = c.onCardFace;
     final caption = WmTypography.caption.copyWith(color: onCard);
 
-    final content = Padding(
-      padding: const EdgeInsets.all(WmSpacing.screen),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  name,
-                  style: WmTypography.heading.copyWith(color: onCard),
-                ),
-              ),
-              WmIcon(WmIconGlyph.card, color: onCard),
-            ],
-          ),
-          const SizedBox(height: WmSpacing.xl),
-          Text(
-            number,
-            style: WmTypography.title.copyWith(color: onCard, letterSpacing: 1),
-          ),
-          const SizedBox(height: WmSpacing.lg),
-          // Wrap so these stack at large text sizes.
-          Wrap(
-            spacing: WmSpacing.xl,
-            runSpacing: WmSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(holderName, style: caption),
-              Text('Expires $expiry', style: caption),
-              if (badge != null) _Badge(text: badge!, color: onCard),
-            ],
-          ),
-        ],
-      ),
-    );
-
     return Semantics(
       label: badge == null ? semanticLabel : '$semanticLabel, $badge',
-      button: onTap != null,
       excludeSemantics: true,
-      onTap: onTap,
-      child: Material(
-        color: c.cardFace,
-        borderRadius: BorderRadius.circular(WmRadius.card),
-        clipBehavior: Clip.antiAlias,
-        child: onTap == null ? content : InkWell(onTap: onTap, child: content),
+      child: Container(
+        decoration: BoxDecoration(
+          color: c.cardFace,
+          borderRadius: BorderRadius.circular(WmRadius.card),
+        ),
+        padding: const EdgeInsets.all(WmSpacing.screen),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'wiremit',
+                    style: WmTypography.heading.copyWith(color: onCard),
+                  ),
+                ),
+                Text(
+                  network,
+                  style: WmTypography.button.copyWith(
+                    color: onCard,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: WmSpacing.xl),
+            Text(
+              number,
+              style: WmTypography.title.copyWith(
+                color: onCard,
+                letterSpacing: 1,
+              ),
+            ),
+            const SizedBox(height: WmSpacing.lg),
+            // Wrap so these stack at large text sizes. Full width so
+            // spaceBetween can push the expiry to the right.
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: WmSpacing.xl,
+                runSpacing: WmSpacing.xs,
+                children: [
+                  Text(holderName.toUpperCase(), style: caption),
+                  Text(
+                    cvv == null ? expiry : '$expiry   CVV $cvv',
+                    style: caption,
+                  ),
+                ],
+              ),
+            ),
+            if (badge != null) ...[
+              const SizedBox(height: WmSpacing.md),
+              _Badge(text: badge!, color: onCard),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Small card picture for list rows.
+class WmCardThumbnail extends StatelessWidget {
+  const WmCardThumbnail({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Container(
+        width: 48,
+        height: 32,
+        decoration: BoxDecoration(
+          color: context.wmColors.cardFace,
+          borderRadius: BorderRadius.circular(4),
+        ),
       ),
     );
   }

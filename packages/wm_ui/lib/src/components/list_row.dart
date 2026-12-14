@@ -4,7 +4,7 @@ import '../icons.dart';
 import '../theme.dart';
 import '../tokens.dart';
 
-/// List row: icon, title/subtitle, trailing content.
+/// List row: leading avatar, title/subtitle, trailing content.
 ///
 /// At large text sizes the trailing part moves under the title so the
 /// title doesn't get squeezed on small phones.
@@ -17,15 +17,16 @@ class WmListRow extends StatelessWidget {
     this.trailing,
     this.onTap,
     this.semanticLabel,
+    this.horizontalPadding = WmSpacing.screen,
   });
 
   final String title;
   final String? subtitle;
-  final WmIconGlyph? leading;
+  final Widget? leading;
   final Widget? trailing;
   final VoidCallback? onTap;
-
   final String? semanticLabel;
+  final double horizontalPadding;
 
   static const double _stackAboveScale = 1.4;
 
@@ -71,23 +72,14 @@ class WmListRow extends StatelessWidget {
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 64),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: WmSpacing.screen,
+        padding: EdgeInsets.symmetric(
+          horizontal: horizontalPadding,
           vertical: WmSpacing.md,
         ),
         child: Row(
           children: [
             if (leading != null) ...[
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: c.surfaceMuted,
-                  shape: BoxShape.circle,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(WmSpacing.sm),
-                  child: WmIcon(leading!, color: c.textPrimary),
-                ),
-              ),
+              leading!,
               const SizedBox(width: WmSpacing.md),
             ],
             Expanded(child: body),
@@ -102,6 +94,47 @@ class WmListRow extends StatelessWidget {
       excludeSemantics: semanticLabel != null,
       onTap: onTap,
       child: onTap == null ? row : InkWell(onTap: onTap, child: row),
+    );
+  }
+}
+
+/// Round avatar with initials ("RM") or an icon.
+class WmAvatar extends StatelessWidget {
+  const WmAvatar({super.key, this.initials, this.glyph, this.size = 40})
+    : assert(initials != null || glyph != null);
+
+  final String? initials;
+  final WmIconGlyph? glyph;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wmColors;
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: c.surfaceMuted,
+          shape: BoxShape.circle,
+        ),
+        child: glyph != null
+            ? WmIcon(glyph!, color: c.textPrimary)
+            // Initials stay inside the circle at any text size.
+            : FittedBox(
+                child: Padding(
+                  padding: const EdgeInsets.all(WmSpacing.xs),
+                  child: Text(
+                    initials!,
+                    style: WmTypography.caption.copyWith(
+                      color: c.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+      ),
     );
   }
 }

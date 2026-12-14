@@ -75,6 +75,32 @@ abstract final class WmTheme {
         titleTextStyle: colored(WmTypography.title, c.textPrimary),
         contentTextStyle: colored(WmTypography.body, c.textSecondary),
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: c.background,
+        indicatorColor: c.surfaceMuted,
+        surfaceTintColor: Colors.transparent,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => colored(
+            WmTypography.caption,
+            states.contains(WidgetState.selected)
+                ? c.textPrimary
+                : c.textSecondary,
+          ),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? c.background
+              : c.borderStrong,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? c.primaryText
+              : c.surfaceMuted,
+        ),
+        trackOutlineColor: WidgetStateProperty.all(c.borderStrong),
+      ),
       extensions: [c],
     );
   }

@@ -24,6 +24,15 @@ enum WmIconGlyph {
   alert,
   refresh,
   lock,
+  home,
+  user,
+  list,
+  snowflake,
+  gauge,
+  camera,
+  upload,
+  image,
+  bell,
 }
 
 class WmIcon extends StatelessWidget {
@@ -174,6 +183,94 @@ class _WmIconPainter extends CustomPainter {
           ..arcToPoint(const Offset(16, 8), radius: const Radius.circular(4))
           ..lineTo(16, 11);
         canvas.drawPath(shackle, paint);
+      case WmIconGlyph.home:
+        poly(const [
+          Offset(4, 10.5),
+          Offset(12, 4),
+          Offset(20, 10.5),
+          Offset(20, 20),
+          Offset(4, 20),
+        ], close: true);
+        poly(const [
+          Offset(10, 20),
+          Offset(10, 14),
+          Offset(14, 14),
+          Offset(14, 20),
+        ]);
+      case WmIconGlyph.user:
+        canvas.drawCircle(const Offset(12, 8), 3.5, paint);
+        final body = Path()
+          ..moveTo(5, 20)
+          ..quadraticBezierTo(5, 13.5, 12, 13.5)
+          ..quadraticBezierTo(19, 13.5, 19, 20);
+        canvas.drawPath(body, paint);
+      case WmIconGlyph.list:
+        for (final y in const [7.0, 12.0, 17.0]) {
+          line(9, y, 20, y);
+          line(4.5, y, 5, y);
+        }
+      case WmIconGlyph.snowflake:
+        for (var i = 0; i < 3; i++) {
+          final angle = i * math.pi / 3;
+          final dx = 8.5 * math.cos(angle);
+          final dy = 8.5 * math.sin(angle);
+          line(12 - dx, 12 - dy, 12 + dx, 12 + dy);
+        }
+      case WmIconGlyph.gauge:
+        canvas.drawArc(
+          Rect.fromCircle(center: const Offset(12, 14), radius: 8),
+          math.pi,
+          math.pi,
+          false,
+          paint,
+        );
+        line(12, 14, 16, 9.5);
+        line(4, 18, 20, 18);
+      case WmIconGlyph.camera:
+        poly(const [
+          Offset(3, 8),
+          Offset(7.5, 8),
+          Offset(9, 5.5),
+          Offset(15, 5.5),
+          Offset(16.5, 8),
+          Offset(21, 8),
+          Offset(21, 19),
+          Offset(3, 19),
+        ], close: true);
+        canvas.drawCircle(const Offset(12, 13), 3.5, paint);
+      case WmIconGlyph.upload:
+        line(12, 15, 12, 4);
+        poly(const [Offset(7.5, 8.5), Offset(12, 4), Offset(16.5, 8.5)]);
+        poly(const [
+          Offset(4, 14),
+          Offset(4, 20),
+          Offset(20, 20),
+          Offset(20, 14),
+        ]);
+      case WmIconGlyph.image:
+        rrect(3.5, 4.5, 20.5, 19.5, 2);
+        canvas.drawCircle(const Offset(9, 9.5), 1.5, paint);
+        poly(const [
+          Offset(3.5, 17),
+          Offset(9, 12.5),
+          Offset(13, 16),
+          Offset(16, 13.5),
+          Offset(20.5, 17),
+        ]);
+      case WmIconGlyph.bell:
+        final bell = Path()
+          ..moveTo(5.5, 17)
+          ..lineTo(18.5, 17)
+          ..quadraticBezierTo(17, 15, 17, 11)
+          ..arcToPoint(
+            const Offset(7, 11),
+            radius: const Radius.circular(5),
+            clockwise: false,
+          )
+          ..quadraticBezierTo(7, 15, 5.5, 17)
+          ..close();
+        canvas.drawPath(bell, paint);
+        line(10.5, 20, 13.5, 20);
     }
   }
 

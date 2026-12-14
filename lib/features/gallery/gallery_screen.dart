@@ -16,7 +16,14 @@ class GalleryScreen extends StatelessWidget {
           _Section(title: 'Status chips', child: _Chips()),
           _Section(title: 'Amount display', child: _Amounts()),
           _Section(title: 'Card tile', child: _Cards()),
-          _Section(title: 'List row', child: _ListRows()),
+          _Section(title: 'List row and avatar', child: _ListRows()),
+          _Section(title: 'Icon buttons', child: _IconButtons()),
+          _Section(title: 'Wallet button', child: _WalletButtons()),
+          _Section(title: 'Code input', child: _CodeInputs()),
+          _Section(title: 'Segmented control', child: _Segments()),
+          _Section(title: 'Step indicator', child: _Steps()),
+          _Section(title: 'Tags', child: _Tags()),
+          _Section(title: 'Camera frames', child: _Frames()),
           _Section(title: 'Skeleton', child: _Skeletons()),
           _Section(title: 'Icons', child: _Icons()),
         ],
@@ -219,26 +226,26 @@ class _Cards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         WmCardTile(
-          name: 'Wiremit Visa',
           number: '•••• •••• •••• 4417',
           expiry: '08/29',
           holderName: 'Rudo Moyo',
           semanticLabel: 'Wiremit Visa card ending 4417',
-          onTap: () {},
         ),
         _gap,
-        const WmCardTile(
-          name: 'Wiremit Visa',
-          number: '•••• •••• •••• 4417',
+        WmCardTile(
+          number: '4000 1234 5678 4417',
           expiry: '08/29',
+          cvv: '381',
           holderName: 'Rudo Moyo',
-          semanticLabel: 'Wiremit Visa card ending 4417',
+          semanticLabel: 'Wiremit Visa card, details shown',
           badge: 'In Google Wallet',
         ),
+        _gap,
+        Row(children: [WmCardThumbnail()]),
       ],
     );
   }
@@ -268,26 +275,60 @@ class _ListRows extends StatelessWidget {
       child: Column(
         children: [
           WmListRow(
-            leading: WmIconGlyph.arrowUpRight,
-            title: 'Sent to Tendai Moyo',
-            subtitle: '11 Dec, 14:22',
-            trailing: trailing(r'-$50.00', WmChipStatus.paid, c.textPrimary),
+            leading: const WmAvatar(initials: 'TM'),
+            title: 'Tariro M.',
+            subtitle: 'Today, 08:12',
+            trailing: trailing(
+              'USD 100.00',
+              WmChipStatus.pending,
+              c.textPrimary,
+            ),
             onTap: () {},
           ),
           WmListRow(
-            leading: WmIconGlyph.arrowDownLeft,
-            title: 'From Chipo Ndlovu',
-            subtitle: '10 Dec, 09:05',
-            trailing: trailing(r'+$120.00', WmChipStatus.pending, c.success),
+            leading: const WmAvatar(initials: 'CN'),
+            title: 'Chipo N.',
+            subtitle: 'Yesterday, 09:05',
+            trailing: trailing('+USD 120.00', WmChipStatus.paid, c.success),
           ),
           WmListRow(
-            leading: WmIconGlyph.receipt,
+            leading: const WmAvatar(glyph: WmIconGlyph.receipt),
             title: 'Electricity token',
             subtitle: '9 Dec, 18:40',
-            trailing: trailing(r'-$25.50', WmChipStatus.failed, c.textPrimary),
+            trailing: trailing('USD 25.50', WmChipStatus.failed, c.textPrimary),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _IconButtons extends StatelessWidget {
+  const _IconButtons();
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: WmSpacing.lg,
+      children: [
+        WmIconButton(
+          glyph: WmIconGlyph.eye,
+          semanticLabel: 'Show',
+          onPressed: () {},
+        ),
+        WmIconButton(
+          glyph: WmIconGlyph.snowflake,
+          semanticLabel: 'Freeze',
+          filled: true,
+          onPressed: () {},
+        ),
+        const WmIconButton(
+          glyph: WmIconGlyph.gauge,
+          semanticLabel: 'Disabled',
+          filled: true,
+          onPressed: null,
+        ),
+      ],
     );
   }
 }
@@ -325,6 +366,155 @@ class _Icons extends StatelessWidget {
               Text(glyph.name, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
+      ],
+    );
+  }
+}
+
+class _WalletButtons extends StatelessWidget {
+  const _WalletButtons();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        WmWalletButton(type: WmWalletType.google, onPressed: () {}),
+        _gap,
+        WmWalletButton(type: WmWalletType.apple, onPressed: () {}),
+        _gap,
+        const WmWalletButton(type: WmWalletType.google, onPressed: null),
+      ],
+    );
+  }
+}
+
+class _CodeInputs extends StatefulWidget {
+  const _CodeInputs();
+
+  @override
+  State<_CodeInputs> createState() => _CodeInputsState();
+}
+
+class _CodeInputsState extends State<_CodeInputs> {
+  final _partial = TextEditingController(text: '481');
+  final _wrong = TextEditingController(text: '000000');
+  final _disabled = TextEditingController(text: '123456');
+
+  @override
+  void dispose() {
+    _partial.dispose();
+    _wrong.dispose();
+    _disabled.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        WmCodeInput(controller: _partial),
+        _gap,
+        WmCodeInput(
+          controller: _wrong,
+          errorText: 'That code didn’t work. 2 tries left.',
+        ),
+        _gap,
+        WmCodeInput(controller: _disabled, enabled: false),
+      ],
+    );
+  }
+}
+
+class _Segments extends StatefulWidget {
+  const _Segments();
+
+  @override
+  State<_Segments> createState() => _SegmentsState();
+}
+
+class _SegmentsState extends State<_Segments> {
+  int _selected = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        WmSegmentedControl<int>(
+          segments: const [(0, 'Passport'), (1, 'National ID'), (2, 'Licence')],
+          selected: _selected,
+          onChanged: (value) => setState(() => _selected = value),
+        ),
+        _gap,
+        const WmSegmentedControl<int>(
+          segments: [(0, 'Passport'), (1, 'National ID'), (2, 'Licence')],
+          selected: 1,
+          onChanged: null,
+        ),
+      ],
+    );
+  }
+}
+
+class _Steps extends StatelessWidget {
+  const _Steps();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Column(
+      children: [
+        WmStepIndicator(current: 1, total: 3, label: 'Identity document'),
+        _gap,
+        WmStepIndicator(current: 2, total: 3, label: 'Liveness'),
+        _gap,
+        WmStepIndicator(current: 3, total: 3, label: 'Review'),
+      ],
+    );
+  }
+}
+
+class _Tags extends StatelessWidget {
+  const _Tags();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Wrap(
+      spacing: WmSpacing.sm,
+      runSpacing: WmSpacing.sm,
+      children: [
+        WmTag('Look straight', state: WmTagState.done),
+        WmTag('Blink', state: WmTagState.active),
+        WmTag('Turn left'),
+        WmTag('No glare'),
+      ],
+    );
+  }
+}
+
+class _Frames extends StatelessWidget {
+  const _Frames();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wmColors;
+    final placeholder = Center(
+      child: Text(
+        'Camera preview',
+        style: WmTypography.caption.copyWith(color: c.textSecondary),
+      ),
+    );
+    return Column(
+      children: [
+        WmDocumentFrame(child: placeholder),
+        _gap,
+        Row(
+          children: [
+            Expanded(child: WmFaceFrame(progress: 0, child: placeholder)),
+            const SizedBox(width: WmSpacing.md),
+            Expanded(child: WmFaceFrame(progress: 0.4, child: placeholder)),
+            const SizedBox(width: WmSpacing.md),
+            Expanded(child: WmFaceFrame(progress: 1, child: placeholder)),
+          ],
+        ),
       ],
     );
   }
