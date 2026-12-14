@@ -104,3 +104,20 @@ class DashboardData {
   final PaymentCard card;
   final List<Activity> activity;
 }
+
+/// Full card details, only fetched after the customer authenticates.
+@immutable
+class CardSecrets {
+  const CardSecrets({required this.number, required this.cvv});
+
+  final String number;
+  final String cvv;
+
+  // Never print card data, even by accident in a log.
+  @override
+  String toString() => 'CardSecrets(hidden)';
+}
+
+enum WalletPlatform { apple, google }
+
+enum DocumentType { passport, nationalId, licence }

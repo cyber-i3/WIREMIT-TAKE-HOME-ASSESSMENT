@@ -4,19 +4,24 @@ import 'package:flutter/foundation.dart';
 class DebugFlags extends ChangeNotifier {
   bool _failDashboard = false;
   bool _failLiveness = false;
+  bool _cardNotEligible = false;
 
   bool get failDashboard => _failDashboard;
   bool get failLiveness => _failLiveness;
+  bool get cardNotEligible => _cardNotEligible;
 
   set failDashboard(bool value) {
-    if (value == _failDashboard) return;
     _failDashboard = value;
     notifyListeners();
   }
 
   set failLiveness(bool value) {
-    if (value == _failLiveness) return;
     _failLiveness = value;
+    notifyListeners();
+  }
+
+  set cardNotEligible(bool value) {
+    _cardNotEligible = value;
     notifyListeners();
   }
 }

@@ -11,13 +11,13 @@ const _count = 1000;
 final _now = DateTime.utc(2026, 12, 12, 9);
 
 const _people = [
-  'Tendai Moyo',
-  'Chipo Ndlovu',
-  'Farai Dube',
-  'Nyasha Sibanda',
-  'Tatenda Ncube',
-  'Kudzai Mpofu',
-  'Rumbidzai Banda',
+  'Tariro M.',
+  'Tendai M.',
+  'Chipo N.',
+  'Farai D.',
+  'Nyasha S.',
+  'Tatenda N.',
+  'Kudzai M.',
 ];
 const _bills = ['Electricity token', 'Water bill', 'School fees', 'Internet'];
 const _networks = ['Mobile airtime', 'Data bundle'];
@@ -28,7 +28,18 @@ void main() {
   var time = _now;
   final activity = <Map<String, Object>>[];
 
-  for (var i = 0; i < _count; i++) {
+  // Newest item matches the wireframe: USD 100.00 to Tariro M., pending.
+  activity.add({
+    'id': 'act_0001',
+    'title': 'Tariro M.',
+    'kind': 'sent',
+    'amountMinor': -10000,
+    'currency': 'USD',
+    'status': 'pending',
+    'occurredAt': time.toIso8601String(),
+  });
+
+  for (var i = 1; i < _count; i++) {
     time = time.subtract(Duration(minutes: 30 + random.nextInt(20 * 60)));
     final kind = _pick(random, {
       'sent': 40,
@@ -38,8 +49,8 @@ void main() {
       'cardPayment': 15,
     });
     final (title, amount) = switch (kind) {
-      'sent' => ('Sent to ${_any(random, _people)}', -_cents(random, 20, 500)),
-      'received' => ('From ${_any(random, _people)}', _cents(random, 10, 300)),
+      'sent' => (_any(random, _people), -_cents(random, 20, 500)),
+      'received' => (_any(random, _people), _cents(random, 10, 300)),
       'airtime' => (_any(random, _networks), -_cents(random, 1, 20)),
       'bill' => (_any(random, _bills), -_cents(random, 10, 150)),
       _ => (_any(random, _merchants), -_cents(random, 3, 120)),

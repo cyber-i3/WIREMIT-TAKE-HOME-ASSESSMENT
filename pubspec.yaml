@@ -15,7 +15,9 @@ dependencies:
   flutter_bloc: ^9.1.2
   flutter_secure_storage: ^11.2.0
   local_auth: ^3.0.3
-  permission_handler: ^13.1.1
+  # 13.x needs Android API 37, which Flutter 3.44's Gradle plugin can't
+  # build yet. 12.x has the same API.
+  permission_handler: ^12.0.3
   wm_ui:
     path: packages/wm_ui
 

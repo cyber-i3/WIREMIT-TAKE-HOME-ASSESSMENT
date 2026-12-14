@@ -31,17 +31,43 @@ class MockDashboardRepository implements DashboardRepository {
     try {
       final raw = await bundle.loadString(assetPath, cache: false);
       // Parse off the UI thread (1,000 items).
-      return await compute(_parse, raw);
+      return await compute(_parse, (raw, DateTime.now()));
     } on FormatException catch (error) {
       throw DashboardLoadException('Bad dashboard data: ${error.message}');
     }
   }
 }
 
-DashboardData _parse(String raw) {
+DashboardData _parse((String, DateTime) input) {
+  final (raw, now) = input;
   final json = jsonDecode(raw);
   if (json is! Map<String, Object?>) {
     throw const FormatException('Expected a JSON object at the root');
   }
-  return DashboardDto.fromJson(json).toDomain();
+  final data = DashboardDto.fromJson(json).toDomain();
+  return _anchorToNow(data, now);
+}
+
+// The seed data has fixed dates. Shift them so the newest item is about an
+// hour old, otherwise "Today" would never show up.
+DashboardData _anchorToNow(DashboardData data, DateTime now) {
+  if (data.activity.isEmpty) return data;
+  final newest = data.activity.first.occurredAt;
+  final shift = now.subtract(const Duration(hours: 1)).difference(newest);
+  return DashboardData(
+    customer: data.customer,
+    balance: data.balance,
+    card: data.card,
+    activity: [
+      for (final a in data.activity)
+        Activity(
+          id: a.id,
+          title: a.title,
+          kind: a.kind,
+          amount: a.amount,
+          status: a.status,
+          occurredAt: a.occurredAt.add(shift),
+        ),
+    ],
+  );
 }
