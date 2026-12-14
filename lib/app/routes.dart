@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../features/card/card_details_screen.dart';
 import '../features/gallery/gallery_screen.dart';
 import '../features/home/home_shell.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/wallet/wallet_flow_screen.dart';
 import 'placeholder_screen.dart';
 
 abstract final class AppRoutes {
@@ -21,6 +23,8 @@ abstract final class AppRoutes {
 Route<void> onGenerateRoute(RouteSettings settings) {
   final Widget page = switch (settings.name) {
     AppRoutes.dashboard => const HomeShell(),
+    AppRoutes.cardDetails => const CardDetailsScreen(),
+    AppRoutes.walletConfirm => const WalletFlowScreen(),
     AppRoutes.settings => const SettingsScreen(),
     AppRoutes.gallery => const GalleryScreen(),
     _ => PlaceholderScreen(title: settings.name ?? 'Unknown'),

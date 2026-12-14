@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 import '../activity/activity_screen.dart';
-import '../../app/placeholder_screen.dart';
+import '../card/card_details_screen.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../settings/settings_screen.dart';
 
@@ -33,7 +33,7 @@ class _HomeShellState extends State<HomeShell> {
               onSeeAllActivity: () => _select(2),
               onOpenProfile: () => _select(3),
             ),
-            const PlaceholderScreen(title: 'Your card'),
+            const CardDetailsScreen(isTab: true),
             const ActivityScreen(),
             const SettingsScreen(),
           ],
