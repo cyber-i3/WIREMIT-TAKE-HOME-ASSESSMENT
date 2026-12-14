@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+import '../features/account/account_status_cubit.dart';
+import '../features/dashboard/dashboard_cubit.dart';
 import '../features/settings/settings_cubit.dart';
 import 'dependencies.dart';
 import 'routes.dart';
@@ -15,8 +17,18 @@ class WiremitApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return RepositoryProvider.value(
       value: dependencies,
-      child: BlocProvider(
-        create: (_) => SettingsCubit(dependencies.store),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => SettingsCubit(dependencies.store)),
+          BlocProvider(create: (_) => AccountStatusCubit(dependencies.store)),
+          // App level, so the dashboard, activity and card screens share it.
+          BlocProvider(
+            create: (_) => DashboardCubit(
+              dependencies.dashboardRepository,
+              dependencies.store,
+            )..load(),
+          ),
+        ],
         child: BlocBuilder<SettingsCubit, ThemeMode>(
           builder: (context, themeMode) => MaterialApp(
             title: 'Wiremit',
