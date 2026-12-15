@@ -26,6 +26,8 @@ class _WmSkeletonState extends State<WmSkeleton>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
+    // A slow, looping pulse. The 200 ms motion token is for transitions;
+    // looping that fast would flicker.
     duration: const Duration(milliseconds: 900),
     lowerBound: 0.55,
   );
