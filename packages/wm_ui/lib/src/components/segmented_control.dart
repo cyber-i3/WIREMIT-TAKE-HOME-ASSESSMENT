@@ -64,6 +64,7 @@ class _Segment extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.wmColors;
     return Semantics(
+      container: true,
       button: true,
       selected: selected,
       inMutuallyExclusiveGroup: true,

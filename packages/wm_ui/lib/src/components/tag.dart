@@ -28,6 +28,7 @@ class WmTag extends StatelessWidget {
       WmTagState.done => ', done',
     };
     return Semantics(
+      container: true,
       label: '$label$status',
       excludeSemantics: true,
       child: AnimatedContainer(

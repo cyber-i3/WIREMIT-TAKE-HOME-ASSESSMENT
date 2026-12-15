@@ -89,6 +89,7 @@ class WmListRow extends StatelessWidget {
     );
 
     return Semantics(
+      container: true,
       label: semanticLabel,
       button: onTap != null,
       excludeSemantics: semanticLabel != null,

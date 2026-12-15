@@ -24,6 +24,7 @@ class WmIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.wmColors;
     return Semantics(
+      container: true,
       button: true,
       label: semanticLabel,
       enabled: onPressed != null,

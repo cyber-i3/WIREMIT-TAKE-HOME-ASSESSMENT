@@ -40,6 +40,7 @@ class WmAmountDisplay extends StatelessWidget {
     final shown = hidden ? _hiddenText : text;
 
     return Semantics(
+      container: true,
       label: hidden ? 'Amount hidden' : semanticLabel,
       excludeSemantics: true,
       // Shrink instead of clipping at large text sizes.
