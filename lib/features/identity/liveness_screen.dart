@@ -124,7 +124,7 @@ class _LivenessViewState extends State<_LivenessView> {
           child: Scaffold(
             appBar: AppBar(
               automaticallyImplyLeading: false,
-              title: const Text('Selfie check'),
+              title: const WmScreenTitle('Selfie check'),
               actions: [
                 WmIconButton(
                   glyph: WmIconGlyph.close,

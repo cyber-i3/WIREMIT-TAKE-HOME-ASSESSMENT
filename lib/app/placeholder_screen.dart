@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wm_ui/wm_ui.dart';
 
 import 'routes.dart';
 
@@ -12,7 +13,7 @@ class PlaceholderScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: WmScreenTitle(title),
         actions: [
           IconButton(
             tooltip: 'Settings',

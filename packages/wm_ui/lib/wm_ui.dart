@@ -8,6 +8,7 @@ export 'src/components/card_tile.dart';
 export 'src/components/code_input.dart';
 export 'src/components/icon_button.dart';
 export 'src/components/list_row.dart';
+export 'src/components/screen_title.dart';
 export 'src/components/segmented_control.dart';
 export 'src/components/skeleton.dart';
 export 'src/components/status_chip.dart';

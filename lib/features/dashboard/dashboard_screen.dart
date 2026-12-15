@@ -256,13 +256,16 @@ class _IdentityPrompt extends StatelessWidget {
       ),
     };
 
-    return Container(
+    final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.4;
+    final box = Container(
       padding: const EdgeInsets.only(left: WmSpacing.lg, right: WmSpacing.sm),
       constraints: const BoxConstraints(minHeight: 64),
-      decoration: BoxDecoration(
-        border: Border.all(color: c.border),
-        borderRadius: BorderRadius.circular(WmRadius.card),
-      ),
+      decoration: stacked
+          ? null
+          : BoxDecoration(
+              border: Border.all(color: c.border),
+              borderRadius: BorderRadius.circular(WmRadius.card),
+            ),
       child: Row(
         children: [
           WmIcon(WmIconGlyph.lock, color: c.textPrimary),
@@ -276,8 +279,26 @@ class _IdentityPrompt extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: WmSpacing.sm),
-          trailing,
+          if (!stacked) ...[const SizedBox(width: WmSpacing.sm), trailing],
+        ],
+      ),
+    );
+    if (!stacked) return box;
+    // Large text: the action goes under the message instead of squeezing it.
+    return Container(
+      padding: const EdgeInsets.only(bottom: WmSpacing.sm),
+      decoration: BoxDecoration(
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(WmRadius.card),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          box,
+          Padding(
+            padding: const EdgeInsets.only(left: WmSpacing.lg),
+            child: trailing,
+          ),
         ],
       ),
     );

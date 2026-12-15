@@ -17,7 +17,7 @@ class SettingsScreen extends StatelessWidget {
     final flags = context.read<AppDependencies>().debugFlags;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(title: const WmScreenTitle('Profile')),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: WmSpacing.lg),
         children: [

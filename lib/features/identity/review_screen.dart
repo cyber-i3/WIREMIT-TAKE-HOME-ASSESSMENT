@@ -34,7 +34,7 @@ class ReviewScreen extends StatelessWidget {
         return PopScope(
           canPop: !state.submitting,
           child: Scaffold(
-            appBar: AppBar(title: const Text('Check your photos')),
+            appBar: AppBar(title: const WmScreenTitle('Check your photos')),
             body: SafeArea(
               child: Column(
                 children: [

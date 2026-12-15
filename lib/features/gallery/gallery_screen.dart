@@ -8,7 +8,7 @@ class GalleryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Component gallery')),
+      appBar: AppBar(title: const WmScreenTitle('Component gallery')),
       body: ListView(
         children: const [
           _Section(title: 'Buttons', child: _Buttons()),

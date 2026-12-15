@@ -20,24 +20,35 @@ class WmSegmentedControl<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.wmColors;
+    // At large text sizes the labels don't fit side by side without
+    // breaking mid-word, so the segments stack.
+    final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.4;
+    final children = [
+      for (final (value, label) in segments)
+        _Segment(
+          label: label,
+          selected: value == selected,
+          onTap: onChanged == null ? null : () => onChanged!(value),
+        ),
+    ];
     return Container(
       padding: const EdgeInsets.all(WmSpacing.xs),
       decoration: BoxDecoration(
         border: Border.all(color: c.border),
-        borderRadius: BorderRadius.circular(WmRadius.pill),
+        borderRadius: BorderRadius.circular(
+          stacked ? WmRadius.card : WmRadius.pill,
+        ),
       ),
-      child: Row(
-        children: [
-          for (final (value, label) in segments)
-            Expanded(
-              child: _Segment(
-                label: label,
-                selected: value == selected,
-                onTap: onChanged == null ? null : () => onChanged!(value),
-              ),
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            )
+          : Row(
+              children: [
+                for (final segment in children) Expanded(child: segment),
+              ],
             ),
-        ],
-      ),
     );
   }
 }

@@ -101,7 +101,7 @@ class _WalletFlowViewState extends State<_WalletFlowView> {
             appBar: AppBar(
               automaticallyImplyLeading:
                   state.step != WalletStep.added && !busy,
-              title: Text('Add to ${widget.wallet}'),
+              title: WmScreenTitle('Add to ${widget.wallet}'),
             ),
             body: SafeArea(
               child: AnimatedSwitcher(

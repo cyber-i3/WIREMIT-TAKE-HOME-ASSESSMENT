@@ -21,7 +21,7 @@ class CardDetailsScreen extends StatelessWidget {
     final card = context.select((DashboardCubit c) => c.state.data?.card);
     if (card == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Your card')),
+        appBar: AppBar(title: const WmScreenTitle('Your card')),
         body: const Padding(
           padding: EdgeInsets.all(WmSpacing.screen),
           child: WmSkeleton(height: 200, radius: WmRadius.card),
@@ -88,7 +88,7 @@ class _CardDetailsViewState extends State<_CardDetailsView> {
         return Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: !widget.isTab,
-            title: const Text('Your card'),
+            title: const WmScreenTitle('Your card'),
           ),
           body: ListView(
             padding: const EdgeInsets.all(WmSpacing.screen),

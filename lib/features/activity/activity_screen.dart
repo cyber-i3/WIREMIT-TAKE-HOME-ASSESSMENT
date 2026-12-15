@@ -16,7 +16,7 @@ class ActivityScreen extends StatelessWidget {
     final now = DateTime.now();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Activity')),
+      appBar: AppBar(title: const WmScreenTitle('Activity')),
       body: switch (activity) {
         null when state.status == LoadStatus.failure => Center(
           child: Padding(

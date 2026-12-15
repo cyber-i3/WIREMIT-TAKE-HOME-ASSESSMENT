@@ -109,7 +109,7 @@ class _DocumentScreenState extends State<DocumentScreen> {
         if (didPop) context.read<IdentityFlowCubit>().abandon();
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Verify identity')),
+        appBar: AppBar(title: const WmScreenTitle('Verify identity')),
         body: SafeArea(
           child: Column(
             children: [
@@ -228,53 +228,69 @@ class _CaptureBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.wmColors;
+    final upload = WmButton(
+      label: 'Upload a file',
+      variant: WmButtonVariant.text,
+      expand: false,
+      onPressed: busy ? null : onUpload,
+    );
+    final photos = WmIconButton(
+      glyph: WmIconGlyph.image,
+      semanticLabel: 'Choose from photos',
+      onPressed: busy ? null : onPhotos,
+    );
+    final shutter = Semantics(
+      button: true,
+      label: 'Take photo',
+      enabled: !busy,
+      onTap: busy ? null : onShutter,
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: busy ? null : onShutter,
+        child: Container(
+          width: 72,
+          height: 72,
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: c.textPrimary, width: 3),
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: busy ? c.surfaceMuted : c.primary,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // Large text: the side buttons go under the shutter so "Upload a file"
+    // isn't squeezed into a narrow column.
+    if (MediaQuery.textScalerOf(context).scale(1) >= 1.4) {
+      return Column(
+        children: [
+          shutter,
+          const SizedBox(height: WmSpacing.sm),
+          Row(
+            children: [
+              Expanded(
+                child: Align(alignment: Alignment.centerLeft, child: upload),
+              ),
+              photos,
+            ],
+          ),
+        ],
+      );
+    }
     return Row(
       children: [
         Expanded(
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: WmButton(
-              label: 'Upload a file',
-              variant: WmButtonVariant.text,
-              expand: false,
-              onPressed: busy ? null : onUpload,
-            ),
-          ),
+          child: Align(alignment: Alignment.centerLeft, child: upload),
         ),
-        Semantics(
-          button: true,
-          label: 'Take photo',
-          enabled: !busy,
-          onTap: busy ? null : onShutter,
-          excludeSemantics: true,
-          child: GestureDetector(
-            onTap: busy ? null : onShutter,
-            child: Container(
-              width: 72,
-              height: 72,
-              padding: const EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: c.textPrimary, width: 3),
-              ),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: busy ? c.surfaceMuted : c.primary,
-                ),
-              ),
-            ),
-          ),
-        ),
+        shutter,
         Expanded(
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: WmIconButton(
-              glyph: WmIconGlyph.image,
-              semanticLabel: 'Choose from photos',
-              onPressed: busy ? null : onPhotos,
-            ),
-          ),
+          child: Align(alignment: Alignment.centerRight, child: photos),
         ),
       ],
     );
