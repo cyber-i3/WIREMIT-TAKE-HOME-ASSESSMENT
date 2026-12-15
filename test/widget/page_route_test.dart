@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wiremit/app/routes.dart';
@@ -27,7 +29,10 @@ void main() {
     await tester.pumpWidget(app());
     final screen = pageRect(tester);
 
-    tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/next');
+    // Completes when the page is popped, which these tests never do.
+    unawaited(
+      tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/next'),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
@@ -44,7 +49,10 @@ void main() {
     await tester.pumpWidget(app());
     final screen = pageRect(tester);
 
-    tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/next');
+    // Completes when the page is popped, which these tests never do.
+    unawaited(
+      tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/next'),
+    );
     await tester.pump();
 
     expect(pageRect(tester), screen);
