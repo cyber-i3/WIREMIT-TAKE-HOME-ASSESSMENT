@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wm_ui/wm_ui.dart';
 
 import '../features/card/card_details_screen.dart';
 import '../features/gallery/gallery_screen.dart';
@@ -36,5 +37,33 @@ Route<void> onGenerateRoute(RouteSettings settings) {
     AppRoutes.gallery => const GalleryScreen(),
     _ => PlaceholderScreen(title: settings.name ?? 'Unknown'),
   };
-  return MaterialPageRoute<void>(builder: (_) => page, settings: settings);
+  return _WmPageRoute(builder: (_) => page, settings: settings);
+}
+
+/// Standard page transition, but at the 200 ms motion token instead of
+/// Material's 300 ms, and no animation when reduce motion is on.
+class _WmPageRoute extends MaterialPageRoute<void> {
+  _WmPageRoute({required super.builder, super.settings});
+
+  @override
+  Duration get transitionDuration => WmMotion.duration;
+
+  @override
+  Duration get reverseTransitionDuration => WmMotion.duration;
+
+  @override
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return super.buildTransitions(
+      context,
+      animation,
+      secondaryAnimation,
+      child,
+    );
+  }
 }
