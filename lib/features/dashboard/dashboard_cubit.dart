@@ -49,12 +49,13 @@ class DashboardCubit extends Cubit<DashboardState> {
   final DashboardRepository _repository;
   final KeyValueStore _store;
 
-  /// First load, and "Try again" from the error state.
-  Future<void> load() async {
+  /// First load, and "Try again" from the error state. [started] is a load
+  /// that's already running (the app starts one at launch).
+  Future<void> load({Future<DashboardData>? started}) async {
     // Start from empty so the skeleton shows while loading.
     emit(DashboardState(balanceHidden: state.balanceHidden));
     try {
-      final data = await _repository.load();
+      final data = await (started ?? _repository.load());
       emit(
         state.copyWith(
           status: LoadStatus.ready,

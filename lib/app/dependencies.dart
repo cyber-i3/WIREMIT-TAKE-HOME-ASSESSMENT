@@ -14,6 +14,7 @@ import '../data/mock_dashboard_repository.dart';
 import '../data/mock_identity_repository.dart';
 import '../data/mock_wallet_provisioner.dart';
 import '../domain/liveness.dart';
+import '../domain/models.dart';
 import '../domain/repositories.dart';
 
 /// Creates the app's services once. Tests build their own with fakes.
@@ -29,6 +30,7 @@ class AppDependencies {
     required this.imageStore,
     required this.identityRepository,
     required this.checkDetector,
+    this.firstDashboardLoad,
   });
 
   final KeyValueStore store;
@@ -42,10 +44,25 @@ class AppDependencies {
   final IdentityRepository identityRepository;
   final CheckDetector checkDetector;
 
+  /// The dashboard load started at launch, see [create].
+  final Future<DashboardData>? firstDashboardLoad;
+
   static Future<AppDependencies> create() async {
+    final debugFlags = DebugFlags();
+    final dashboardRepository = MockDashboardRepository(
+      bundle: rootBundle,
+      flags: debugFlags,
+    );
+    // Reading secure storage takes over a second on a cold start. The
+    // dashboard doesn't need it, so start loading the data now instead of
+    // after it. The cubit picks this load up when the app starts.
+    final firstDashboardLoad = dashboardRepository.load();
+    // If it fails before the cubit is listening, that's handled there; this
+    // only stops Dart reporting the error as unhandled in the meantime.
+    firstDashboardLoad.ignore();
+
     const secureStorage = FlutterSecureStorage();
     final store = await SecureKeyValueStore.load(secureStorage);
-    final debugFlags = DebugFlags();
     // App-private temp folder; files in it are encrypted anyway.
     final imageStore = AesGcmImageStore(
       storage: secureStorage,
@@ -56,10 +73,7 @@ class AppDependencies {
     return AppDependencies(
       store: store,
       debugFlags: debugFlags,
-      dashboardRepository: MockDashboardRepository(
-        bundle: rootBundle,
-        flags: debugFlags,
-      ),
+      dashboardRepository: dashboardRepository,
       cardRepository: MockCardRepository(),
       walletProvisioner: MockWalletProvisioner(flags: debugFlags),
       authenticator: LocalAuthenticator(),
@@ -67,6 +81,7 @@ class AppDependencies {
       imageStore: imageStore,
       identityRepository: MockIdentityRepository(),
       checkDetector: MockCheckDetector(flags: debugFlags),
+      firstDashboardLoad: firstDashboardLoad,
     );
   }
 }

@@ -29,7 +29,7 @@ class WiremitApp extends StatelessWidget {
             create: (_) => DashboardCubit(
               dependencies.dashboardRepository,
               dependencies.store,
-            )..load(),
+            )..load(started: dependencies.firstDashboardLoad),
           ),
           // App level, so screens 4 to 6 share the captures.
           BlocProvider(
